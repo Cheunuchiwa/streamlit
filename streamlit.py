@@ -10,7 +10,7 @@ if st.button('predict'):
     try:
         data=[[hour]]
         scaled_data=scaler.transform(data)
-        prediction=model.predict(data)
+        prediction=model.predict(scaled_data)
         st.write(f"la prediction est : {prediction[0]}")
     except Exception as e:
         st.error(f"error {e}")
